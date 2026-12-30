@@ -1,0 +1,4 @@
+interface:
+  display_name: "阅读代码库"
+  short_description: "在修改前理解代码库结构。"
+  default_prompt: "请阅读这个代码库，并总结相关结构、入口和下一步建议。"

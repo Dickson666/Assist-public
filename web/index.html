@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Assist GUI</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="chat" id="chat">
+        <div class="empty" id="empty">输入消息开始对话。</div>
+      </section>
+      <form class="composer" id="composer">
+        <select id="mode" title="agent 模式"></select>
+        <textarea id="message" rows="1" placeholder="输入消息..."></textarea>
+        <button type="button" id="mic" title="PTT 按键说话（voice 模式）" style="display:none;">🎤</button>
+        <button type="button" id="voice-adapt" title="语音适配" style="display:none;">⚙️</button>
+        <button type="submit">发送</button>
+      </form>
+      <footer class="status" id="status">未连接</footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

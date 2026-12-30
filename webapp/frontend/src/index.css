@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* 设计 token 单一真源（2026-11 frontend-design skill）：换主题只改本块。
+ * 覆盖 zinc 刻度让既有 bg-zinc-900 等 utility 全部跟随主题；
+ * 语义色（accent/success/warn/danger/info）供新代码逐步迁移。 */
+@theme {
+  --color-zinc-950: oklch(0.13 0.004 285.8);
+  --color-zinc-900: oklch(0.2 0.006 285.9);
+  --color-zinc-800: oklch(0.27 0.006 285.9);
+  --color-accent: oklch(0.49 0.22 264.4);      /* blue-600：唯一 CTA 色 */
+  --color-success: oklch(0.77 0.18 163.2);     /* emerald-400 */
+  --color-warn: oklch(0.83 0.11 84.5);         /* amber-300 */
+  --color-danger: oklch(0.67 0.2 25.3);        /* red-400 */
+  --color-info: oklch(0.75 0.16 232.7);        /* sky-400：引用/链接 */
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

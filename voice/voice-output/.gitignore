@@ -1,0 +1,22 @@
+# ---- voice-output 不入库的大体积产物 ----
+# 约定沿用被迁移掉的 voice/.gitignore：只入库源码/配置/文档，大体积产物一律排除，
+# 全部可由 tools/ 下的脚本复现。
+
+# 模型权重（Qwen3-TTS 约 2.5 GB + Kokoro 327 MB）。
+# 可由 tools/download_model.py（ModelScope）与 tools/download_kokoro.py 复现。
+# 注意其中的 model.safetensors / kokoro-v1_0.pth 单文件就超过 GitHub 100 MB 硬限，
+# 一旦入库 push 会被直接拒绝。
+models/
+
+# 依赖与中间缓存：torch cu126 wheel 2.5 GB、HF/ModelScope 缓存、以及运行期临时目录
+# （TMP/TEMP 被指向这里，见 tools/kokoro_lib.py 与 tts.bat）
+cache/
+
+# 生成产物：服务输出 wav 与听感 A/B 素材，可由 tools/verify_*.py、tools/kokoro_make_ab.py 重新生成
+outputs/
+
+# 日志（根 .gitignore 已排除 logs/，这里显式重申以说明意图）
+logs/
+
+__pycache__/
+*.pyc

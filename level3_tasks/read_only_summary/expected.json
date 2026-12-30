@@ -1,0 +1,7 @@
+{
+  "git_repo": false,
+  "expected_files": [],
+  "test_command": [],
+  "test_cwd": ".",
+  "require_summary": true
+}

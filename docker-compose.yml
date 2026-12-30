@@ -1,0 +1,31 @@
+# 容器内运行的 compose 入口。
+#
+#   docker compose run --rm assist                     # 起 CLI 对话
+#   docker compose run --rm assist python -m unittest discover -s tests -v
+#
+# 边界说明见 Dockerfile 顶部与 README「安全边界与已知限制」。
+
+services:
+  assist:
+    build: .
+    image: agent-assist:local
+    working_dir: /app
+    # 凭证只在运行时注入：.env 在宿主机（已在 .gitignore 里），不进镜像。
+    # `required: false` 是刻意的：没配 key 时容器照样能起来并给出"缺少 key"的可读
+    # 报错，而不是在 compose 解析阶段就整条命令失败（需要 Compose v2.24+；旧版本
+    # 请把这两行改成 `- .env` 并在宿主机先创建该文件）。
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # 容器内没有交互式终端时，把 stdin 也钉成 UTF-8（与代码侧双侧对齐）。
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      # 项目目录 = agent 工作区（config.json 的 workspace.root 是 "."）。
+      # 挂 :rw 意味着**模型能改这里的文件**——容器隔离的是宿主机上这个目录以外的
+      # 一切。要更紧的边界，见 README「容器内运行」里的只读挂载写法。
+      - .:/app
+    # CLI 需要交互式 stdin（多轮对话 / 逐条确认）。
+    stdin_open: true
+    tty: true

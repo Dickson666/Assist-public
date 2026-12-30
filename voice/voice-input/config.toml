@@ -1,0 +1,70 @@
+# =====================================================================
+# voice 统一配置文件
+# ---------------------------------------------------------------------
+# - 修改后保存，下次启动服务/脚本时生效（运行中的进程不受影响）
+# - 只需写想覆盖的项；完整内置默认值见 voice_config.py 的 _DEFAULTS
+# - 所有路径项相对 voice/ 根目录解析，也可写绝对路径
+# - 类型需与默认值一致（toml 会按字面解析，写错类型会在运行时报错）
+# =====================================================================
+
+[engine]
+# 推理后端：torch（默认，高精度档）| sherpa（预留的低内存档，尚未实现）
+backend = "torch"
+# 推理设备：auto（有 NVIDIA GPU 用 cuda，否则 cpu）| cpu | cuda:0
+device = "auto"
+# 是否懒加载模型：true = 首次转写才加载；false = 引擎创建即加载（服务预热用）
+lazy = true
+# 统一采样率（SenseVoice / fsmn-vad 原生 16 kHz，一般不改）
+target_sr = 16000
+
+[pipeline]
+# ASR 主模型（ModelScope ID）与 VAD 模型（funasr 别名）
+asr_model_id = "iic/SenseVoiceSmall"
+vad_model_id = "fsmn-vad"
+# 识别语言：auto（自动检测）| zh | en | yue | ja | ko
+language = "auto"
+# 是否启用标点与数字归一化（SenseVoice 模型内建 ITN）
+use_itn = true
+# VAD 单段上限（毫秒）
+max_single_segment_ms = 30000
+# 切片两侧保护垫（毫秒），避免掐头去尾伤到音素
+pad_ms = 100
+# 短于该值的 VAD 段视为噪声丢弃（毫秒）
+min_segment_ms = 200
+
+[ptt]
+# 按键说话：短于该时长视为误触（秒）
+min_duration_s = 0.3
+# 默认 PTT 键（别名见 asr_service.KEY_ALIASES，或单个字符）
+default_key = "f9"
+
+[kws]
+# 关键词唤醒：模型（ModelScope ID）与唤醒词、置信度门槛
+model_id = "iic/speech_charctc_kws_phone-xiaoyun"
+keyword = "小云小云"
+score = 0.0
+# 滑动窗口长度（秒，须明显长于唤醒词）与检测间隔（秒，≈唤醒延迟）
+window_s = 3.0
+hop_s = 0.5
+# 唤醒前回看缓冲（秒），防止唤醒词后的指令被掐头
+pre_wake_s = 1.5
+# 指令端点：说完静音多久结束（毫秒）与单条指令上限（秒）
+end_silence_ms = 1200
+max_cmd_s = 15
+# 至少检测到这么长的说话才算有效指令（秒）
+min_speech_s = 0.3
+
+[mic]
+# 麦克风回调块长（毫秒）
+block_ms = 50
+# 能量端点三参数：噪声底 EMA 系数 / 语音门限 = 噪声底×系数 / 门限下限（int16 RMS）
+noise_ema = 0.95
+noise_factor = 3.0
+noise_min_rms = 200.0
+
+[paths]
+# 模型缓存与 ModelScope SDK 目录（相对 voice/ 根，也可绝对路径）
+models_dir = "models"
+modelscope_home = ".modelscope"
+# PTT / KWS 录音存档目录
+recordings_dir = "data/recordings"

@@ -1,0 +1,61 @@
+{
+  "goal": "通用开发闭环",
+  "spec": "按用户目标完成实现、测试、运行验证、修复和总结。",
+  "steps": [
+    {
+      "id": "write_impl",
+      "title": "写实现",
+      "depends_on": [],
+      "instruction": "根据用户目标创建或修改实现文件，并用 file_write 写入完整内容。",
+      "done_criteria": ["实现文件已真实写入"],
+      "expected_tools": ["file_write"],
+      "verification_expectation": "",
+      "skill_phase": "write_impl"
+    },
+    {
+      "id": "write_tests",
+      "title": "写测试",
+      "depends_on": ["write_impl"],
+      "instruction": "基于实现源码创建测试文件，并用 file_write 写入测试代码。",
+      "done_criteria": ["测试文件已真实写入"],
+      "expected_tools": ["file_write"],
+      "verification_expectation": "success",
+      "skill_phase": "write_tests"
+    },
+    {
+      "id": "run_tests",
+      "title": "运行测试",
+      "depends_on": ["write_tests"],
+      "instruction": "运行测试命令，保留完整 stdout、stderr 和 exit_code。",
+      "done_criteria": ["已运行测试并拿到输出"],
+      "expected_tools": ["python_run"],
+      "verification_expectation": "success",
+      "skill_phase": "run_verification"
+    },
+    {
+      "id": "fix_loop",
+      "title": "修复并重跑",
+      "depends_on": ["run_tests"],
+      "instruction": "根据测试输出修复实现或测试，然后重跑同一测试命令。",
+      "done_criteria": ["修复后通过或达到最大轮次"],
+      "expected_tools": ["file_write", "python_run"],
+      "verification_expectation": "",
+      "skill_phase": "fix_loop"
+    },
+    {
+      "id": "summarize",
+      "title": "总结",
+      "depends_on": ["fix_loop"],
+      "instruction": "输出中文总结：修改文件、测试结果、主要实现逻辑、未完成事项。",
+      "done_criteria": ["给出最终回复"],
+      "expected_tools": [],
+      "verification_expectation": "",
+      "skill_phase": "summarize"
+    }
+  ],
+  "control_edges": [
+    {"from_step": "run_tests", "to_step": "fix_loop", "when": "failed"},
+    {"from_step": "fix_loop", "to_step": "run_tests", "when": "completed", "max_rounds": 2}
+  ],
+  "reason": "skill 定义的 TaskPlanner fallback"
+}

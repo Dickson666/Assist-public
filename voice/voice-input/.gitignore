@@ -1,0 +1,18 @@
+# ---- voice 目录不入库的大体积产物 ----
+# Python 依赖（pip --target 安装，约 1.9 GB）；其中沙箱适配配置单独保留
+site-packages/*
+!site-packages/sitecustomize.py
+# 模型缓存（首次运行自动从 ModelScope 下载，约 1.04 GB）
+models/
+# ModelScope SDK 配置目录
+.modelscope/
+# 离线 wheelhouse（368 MB，可由 requirements.txt + fetch/build 脚本复现）
+wheels/
+# 沙箱遗留临时目录
+.tmp/
+# 测试样例音频：不随公开仓库分发（根 .gitignore 的 `data/` 覆盖整个 data 目录）。
+# `data/jfk.flac` 由 download_audio.py 本地联网取回，`data/test_concat_jfk.wav` 由它在
+# 运行时合成；PTT / KWS 录音存档（data/recordings/）同样不入库。
+data/
+__pycache__/
+*.pyc

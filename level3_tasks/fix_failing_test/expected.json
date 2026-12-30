@@ -1,0 +1,18 @@
+{
+  "git_repo": false,
+  "expected_files": [
+    "src/word_stats.py",
+    "tests/test_word_stats.py"
+  ],
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_cwd": ".",
+  "require_summary": true
+}

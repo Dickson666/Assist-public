@@ -1,0 +1,188 @@
+{
+  "_comment": "公开默认配置模板。复制为 config.json 后按本机情况修改（config.json 已被 .gitignore 忽略，本机改动不会进库）。逐项含义见 docs/config-reference.md；这里保持纯 JSON（JSON 不支持注释），说明只写在配置参考里。",
+  "llm_provider": "deepseek",
+  "llm_model": "deepseek-v4-flash",
+  "utility_llm_provider": "deepseek",
+  "utility_llm_model": "deepseek-v4-flash",
+  "models": {
+    "default": "deepseek-flash",
+    "catalog": [
+      {
+        "id": "deepseek-flash",
+        "label": "DeepSeek V4 Flash",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "description": "公开默认：快且便宜，工具调用稳定；需 DEEPSEEK_API_KEY（2026-11-27 实调通过）"
+      },
+      {
+        "id": "deepseek-pro",
+        "label": "DeepSeek V4 Pro",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "description": "难题兜底：更强但更慢更贵；需 DEEPSEEK_API_KEY（2026-11-27 实调通过）"
+      },
+      {
+        "id": "nvidia-nemotron-3-5-lightning",
+        "label": "Nemotron 3.5 Lightning 30B-A3B",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "description": "NIM 在线模型（2026-11-27 用 /models 实测在列）；需 NVIDIA_API_KEY"
+      },
+      {
+        "id": "nvidia-nemotron-3-ultra",
+        "label": "Nemotron 3 Ultra 550B-A55B",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "description": "NIM 在线模型（2026-11-27 用 /models 实测在列），大参数；需 NVIDIA_API_KEY"
+      }
+    ]
+  },
+  "reasoning": {
+    "mode": "provider_default",
+    "effort": null,
+    "response_postprocess": "strip_inline_thinking"
+  },
+  "agent": {
+    "max_tool_steps": 10,
+    "max_same_tool_calls": 1,
+    "max_tool_result_chars": 4000,
+    "continuation_tool_steps": 2,
+    "streaming_enabled": true,
+    "verification": {
+      "enabled": false,
+      "tool_names": ["python_run"],
+      "max_retries": 1
+    }
+  },
+  "prompt": {
+    "max_prompt_characters": 0
+  },
+  "skills": {
+    "roots": [
+      "skills"
+    ]
+  },
+  "workspace": {
+    "root": ".",
+    "allowed_read_roots": [
+      "."
+    ],
+    "allowed_write_roots": [
+      "."
+    ],
+    "protected_paths": [
+      ".env",
+      "config.json"
+    ],
+    "protected_read_paths": [
+      ".env"
+    ],
+    "protected_write_paths": [
+      ".env",
+      "config.json"
+    ]
+  },
+  "logging": {
+    "trace_enabled": true,
+    "trace_path": "logs/agent_traces.jsonl",
+    "conversation_enabled": true,
+    "conversation_path": "logs/llm_conversations.jsonl",
+    "cost_enabled": true,
+    "cost_path": "logs/costs.jsonl",
+    "progress_enabled": true,
+    "session_log_dir": "data/sessions"
+  },
+  "task": {
+    "state_path": "data/task_state.json"
+  },
+  "runtime": {
+    "test_mode": false,
+    "python_command": "python3"
+  },
+  "memory": {
+    "important_memory_path": "data/important_memories.sqlite",
+    "maintenance_enabled": true,
+    "persona_update_enabled": true
+  },
+  "notes": {
+    "path": "data/notes.sqlite"
+  },
+  "_comment_search": "web_search 的搜索链：providers 是带 Key 主源的优先顺序（国内源/全球源由 provider 自身区域决定；缺 Key 的自动跳过）；keyless_enabled 决定是否挂免 Key 兜底链；keyless_providers 是兜底链组成——bing_rss 默认不在其中（必应 RSS 的版权声明限定个人非商业用途，要用的自己写上）；timeout_seconds 是模型没传 timeout 时的默认值；cache_ttl_seconds / throttle_seconds 是成功结果缓存与按源最小请求间隔（0 = 关闭）。详见 README「第三方条款」与 docs/config-reference.md。",
+  "search": {
+    "providers": [
+      "baidu_qianfan",
+      "doubao",
+      "tavily"
+    ],
+    "keyless_enabled": true,
+    "keyless_providers": [
+      "bing",
+      "sogou",
+      "so360"
+    ],
+    "timeout_seconds": 10,
+    "cache_ttl_seconds": 300,
+    "throttle_seconds": 1.0
+  },
+  "retry": {
+    "max_json_repair_retries": 1
+  },
+  "vision": {
+    "enabled": true,
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash-vision-exp",
+    "max_images": 1,
+    "max_image_bytes": 33554432,
+    "allowed_formats": ["jpg", "jpeg", "png", "gif", "webp"],
+    "use_files_api": false
+  },
+  "tool_policy": {
+    "auto_allow_permissions": [
+      "read_only",
+      "local_write",
+      "external_call"
+    ],
+    "auto_allow_tools": [],
+    "auto_deny_tools": []
+  },
+  "agent_modes": {
+    "default_mode": "default",
+    "modes": {
+      "default": {},
+      "voice": {
+        "system_prompt_path": "prompt/mode_voice_system.prompt",
+        "tool_use_prompt_path": "prompt/mode_voice_tool_use.prompt",
+        "tool_names": [
+          "web_search",
+          "web_fetch",
+          "note_add",
+          "note_list",
+          "important_memory_list",
+          "important_memory_add",
+          "calc"
+        ],
+        "builder_mode": "voice",
+        "max_tool_steps": 3,
+        "max_tool_result_chars": 1500,
+        "tool_policy": {
+          "auto_allow_permissions": ["read_only", "external_call"],
+          "auto_allow_tools": [],
+          "auto_deny_tools": [],
+          "require_confirmation_tools": ["note_add", "important_memory_add"]
+        },
+        "max_prompt_characters": 16000
+      }
+    }
+  },
+  "voice": {
+    "enabled": false,
+    "asr_launcher": "voice/voice-input/voice.bat",
+    "asr_python": "voice/voice-output/.venv/Scripts/python.exe",
+    "asr_mode": "ptt",
+    "asr_ptt_key": "f9",
+    "tts_python": "voice/voice-output/.venv/Scripts/python.exe",
+    "tts_config": "voice/voice-output/config/service-kokoro.json",
+    "tts_startup_timeout_s": 180,
+    "tts_synth_timeout_s": 180
+  }
+}

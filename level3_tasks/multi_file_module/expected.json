@@ -1,0 +1,19 @@
+{
+  "git_repo": false,
+  "expected_files": [
+    "src/utils.py",
+    "src/stats.py",
+    "tests/test_multi_module.py"
+  ],
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_cwd": ".",
+  "require_summary": true
+}

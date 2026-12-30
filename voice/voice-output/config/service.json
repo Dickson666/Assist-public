@@ -1,0 +1,51 @@
+{
+  "model": {
+    "backend": "qwen3",
+    "path": "models/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "min_free_vram_mib": 3500,
+    "require_gpu": true
+  },
+  "audio": {
+    "sample_rate": 24000,
+    "output_dir": "outputs/service",
+    "filename_template": "{timestamp}-{job_id}.wav"
+  },
+  "generation": {
+    "max_new_tokens": 1024,
+    "language": "Chinese",
+    "speaker": "vivian",
+    "max_text_chars": 2000,
+    "allowed_speakers": []
+  },
+  "queue": {
+    "max_depth": 8,
+    "wait_timeout_s": 600.0,
+    "job_timeout_s": 0.0,
+    "history_size": 200
+  },
+  "streaming": {
+    "min_batch": 2,
+    "max_batch": 8,
+    "first_batch_delay_s": 0.0,
+    "weak_split_min_chars": 40,
+    "merge_below_chars": 6,
+    "hard_max_chars": 200,
+    "chunk_queue_size": 64,
+    "max_len_ratio": 2.5
+  },
+  "logging": {
+    "level": "INFO",
+    "jsonl_path": "logs/tts_service.jsonl",
+    "ring_size": 500,
+    "echo_stderr": true
+  },
+  "kokoro": {
+    "max_phonemes": 500,
+    "trim_silence_ms": 60,
+    "voices_subdir": "voices",
+    "repo_id": "hexgrad/Kokoro-82M"
+  }
+}

@@ -1,0 +1,25 @@
+.env
+# 环境变量模板必须入库（只有占位值，不含真实密钥）：`.env` 的规则只匹配 `.env` 本身，
+# 这里显式放行一次，避免以后有人把规则改成 `.env*` 时把模板一起忽略掉。
+!.env.example
+# 本机工作配置不进库：公开默认值在 config.example.json（受跟踪），
+# config.json 缺失时 load_config 自动回退读模板（见 config.resolve_config_path）。
+config.json
+.venv/
+.uv-cache/
+*.egg-info/
+__pycache__/
+*.py[cod]
+logs/
+data/
+.agent-test-runs/
+.DS_Store
+other/
+tmpdir/
+# tempfile 残留目录：受限沙箱里删不掉（`PermissionError`），留着但不该进库。
+tmp*/
+# 探针实验的临时目录（`.harness_probe/tmp*` 同理删不掉）。
+.harness_probe/
+webapp/frontend/node_modules/
+webapp/frontend/dist/
+artifacts/

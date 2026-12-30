@@ -1,0 +1,5 @@
+# Pin the CUDA builds so a later `pip install qwen-tts` cannot swap them for
+# the CPU-only wheels published on PyPI (installed from the cu126 index).
+torch==2.9.1+cu126
+torchaudio==2.9.1+cu126
+transformers==4.57.3

@@ -1,0 +1,41 @@
+# 镜像构建排除清单（A1-P0-4）：凭证、本机环境与运行产物都不进镜像。
+#
+# 原则：`docker build` 的上下文只该包含"跑起来需要的源码与提示词"。
+# 尤其是 `.env`——它装着宿主机 key，一旦 COPY 进去就永久留在镜像层里。
+
+# 凭证：只允许运行时经环境变量注入（docker run -e / compose env_file）。
+.env
+.env.*
+config.json
+
+# 说明：排除的是上面这条 `config.json` 的**本机**工作配置（A2 起已 gitignore，
+# 不含在镜像里）；镜像自带的是受跟踪的公开模板 `config.example.json`，
+# `load_config` 在找不到 `config.json` 时会自动回退读它。要改容器里的配置，
+# 请挂载一份自己的 config.json，而不是把宿主机那份打进镜像。
+
+# 本机环境与依赖缓存
+.venv/
+.uv-cache/
+*.egg-info/
+__pycache__/
+*.py[cod]
+webapp/frontend/node_modules/
+webapp/frontend/dist/
+
+# 运行产物：日志、记忆库、会话、编排状态、回归产物
+logs/
+data/
+artifacts/
+.agent-test-runs/
+.harness_probe/
+other/
+tmpdir/
+tmp*/
+_research/
+
+# 版本控制与编辑器
+.git/
+.gitignore
+.DS_Store
+.vscode/
+.idea/

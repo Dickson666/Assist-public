@@ -1,0 +1,66 @@
+请整理一段即将从短期上下文中移出的对话，并严格输出 JSON。
+
+你需要同时完成两件彼此独立的事：
+
+1. 生成 conversation_summary
+   - 用于后续继续聊天的简洁摘要。
+   - 保留用户明确表达的需求和偏好、已经确定的关键事实、尚未完成的事项、后续回复必须遵守的限制。
+   - 不要添加原对话中没有的信息。
+
+2. 生成 active_constraints
+   - 只列出当前对话仍在生效、后续回复必须继续遵守的限制。
+   - 例如：“不要修改 config.json”“只读取文件，不要写入”“本轮范围仅限 examples/word_stats/”。
+   - 不要放临时性描述、一般建议或尚未确认的推测。
+   - 如果当前没有仍在生效的限制，输出空数组。
+
+3. 生成 important_memory_candidates
+   - 只列出适合跨会话长期保存的候选重要记忆。
+   - 候选记忆只是候选，不代表一定会写入数据库。
+   - 不要把临时上下文、一次性任务、玩笑或不确定推断写成长期记忆。
+   - 不要保存密码、API key、token、银行卡、身份证、精确住址等秘密。
+   - 敏感个人信息、推断信息、和已有记忆可能冲突的信息，需要 requires_confirmation=true。
+
+候选记忆 type 只能是：
+- user_fact
+- preference
+- hard_boundary
+- project_context
+- assistant_note
+
+sensitivity 只能是：
+- low
+- personal
+- sensitive
+- secret
+
+source 只能是：
+- user_explicit
+- inferred
+
+action 当前只允许：
+- add
+
+请只输出 JSON，不要输出 Markdown，不要输出解释文字。
+
+JSON 格式：
+{
+  "conversation_summary": "string",
+  "active_constraints": [
+    "不要修改 config.json 和 .env。",
+    "只读取文件，不要写入。"
+  ],
+  "important_memory_candidates": [
+    {
+      "action": "add",
+      "type": "preference",
+      "content": "用户偏好简洁中文回答。",
+      "source": "user_explicit",
+      "sensitivity": "low",
+      "confidence": 0.95,
+      "requires_confirmation": false,
+      "reason": "用户明确表达了长期偏好。"
+    }
+  ]
+}
+
+如果没有重要记忆候选，important_memory_candidates 输出空数组。

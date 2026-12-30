@@ -1,0 +1,19 @@
+frontend-design skill — third-party attribution and modification notice
+======================================================================
+
+Origin:
+  Repository: https://github.com/anthropics/skills
+  Source:     skills/frontend-design/SKILL.md
+  License:    Apache License, Version 2.0
+
+The full Apache License 2.0 text is provided in this directory as
+LICENSE.txt.
+
+Modifications in this repository:
+  This is a modified/localized version of the upstream frontend-design
+  skill for this project. Changes include a dark zinc theme, an
+  information-dense layout, and Tailwind v4 `@theme` design tokens
+  centralized in `webapp/frontend/src/index.css`. The file has been
+  rewritten and reorganized; see the header of SKILL.md.
+
+Retrieved: 2026-12-30

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-assist"
+# 版本号单一来源是仓库根的 VERSION 文件（这里不再写死，避免多套版本来源）。
+dynamic = ["version"]
+description = "Agent Assist - 任务编排与会话记录系统"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "harness*", "llm*", "agent_tools*", "mediator*", "cost*", "memory*", "persona*", "skills*", "prompt*", "agent_modes*", "config*"]
+
+[tool.uv.workspace]
+members = ["webapp/backend"]  # 声明成员
+
+[tool.uv.sources]
+# 工作区成员，装进同一个根 .venv（tools/start_gui.sh 用的就是根 .venv 里的 uvicorn）
+agent-assist-webapi = { workspace = true }
+
+[dependency-groups]
+# 主路径 dependencies 保持为空（CLI / harness 只用标准库）；
+# webapp 后端作为开发期依赖并入同一环境，`uv sync` 即得全套，`uv sync --no-dev` 得纯标准库环境。
+dev = ["pytest", "agent-assist-webapi"]
